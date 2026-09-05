@@ -85,6 +85,46 @@
         </div>
         <div class="container">
             <div class="content">
+                <h1>QUIERO UN IPHONE, QUIERO UN IPHONE</h1>
+                <h1>QUIERO UN IPHONE O LLORO</h1>
+                <button onclick="alert('😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭')">PUES LLORE</button>
+                <button id="iphoneButton">
+    COMPRAR PÁGINA WEB PARA AYUDAR CON EL IPHONE
+</button>
+
+<p id="iphoneMessage"></p>
+
+<script>
+    let clics = 0;
+
+    const mensajes = [
+        "GRACIAS 🥺",
+        "Pero todavía no me alcanza 😭",
+        "COMPRAME OTRA 🥺",
+        "Ahora estoy más cerca de mi iPhone ❤️",
+        "Pero me falta plata para el cargador 😭",
+        "¿Me compras otra página web? 🥺",
+        "YA CASI ME ALCANZA",
+        "MENTIRA, ME FALTA MUCHO 😭",
+        "COMPRAME OTRA",
+        "🍎 QUIERO EL IPHONE PRO MAX"
+    ];
+
+    document.getElementById("iphoneButton").addEventListener("click", function() {
+        if (clics < mensajes.length) {
+            document.getElementById("iphoneMessage").textContent = mensajes[clics];
+            clics++;
+        } else {
+            document.getElementById("iphoneMessage").textContent =
+                "GRACIAS POR SEGUIR COMPRANDO PÁGINAS 🥺";
+        }
+    });
+</script>
+
+            </div>
+        </div>
+        <div class="container">
+            <div class="content">
                 <h1>UPDATE DE MI SITUACIÓN ECÓNOMICA</h1>
             </div>
         </div>
