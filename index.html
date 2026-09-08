@@ -10,6 +10,9 @@
         <h6>Hacemos páginas web de dudosa calidad, no necesariamente buenas</h6>
         <link rel="stylesheet" type="text/css" href="styles.css">
         <button id="modoOscuro">🌙 Modo Oscuro</button>
+        <button id="modoClaro">☀️ Modo Claro</button>
+        <button id="Resetear">🔄 Resetear</button>
+        <button id="modoGato">🐱 Modo Gato</button>
 
 <script>
   let clics = 0;
@@ -30,6 +33,9 @@
       document.body.style.backgroundColor = "#fff";
       document.body.style.color = "#000";
       alert("Jaja, te lo quité. 😈");
+    } else if (clics >= 50) {
+        document.body.style.backgroundColor = "#111";
+        alert("¿Estás bien? Has hecho clic" + clics + " veces. 😨");
     } else {
       clics = 0;
       document.body.style.backgroundColor = "#ff00ff";
@@ -37,6 +43,88 @@
       alert("MODO RANDOM ACTIVADO, NO SABEMOS QUÉ HICIMOS");
     }
   });
+  let clicsClaro = 0;
+  const botonClaro = document.getElementById('modoClaro');
+
+  botonClaro.addEventListener('click', () => {
+    clicsClaro++;
+    if (clicsClaro === 1) {
+        alert("Activando modo claro...");
+        } else if (clicsClaro === 2) {
+        alert("Modo claro activado... no, espera, un momento...");
+        } else if (clicsClaro === 3) {
+        document.body.style.backgroundColor = "#fff";
+        document.body.style.color = "#000";
+        alert("¡Ahí está! Modo claro activado. 😎");
+        } else if (clicsClaro === 4) {
+        document.body.style.backgroundColor = "#111";
+        document.body.style.color = "#fff";
+        alert("Jaja, te lo quité. 😈");
+        } else if (clicsClaro >= 50) {
+            document.body.style.backgroundColor = "#fff";
+            alert("¿Estás bien? Has hecho clic" + clicsClaro + " veces. 😨");
+        } else {
+        clicsClaro = 0;
+        document.body.style.backgroundColor = "#00ffff";
+        document.body.style.color = "#ff00ff";
+        alert("MODO RANDOM ACTIVADO, NO SABEMOS QUÉ HICIMOS");
+    }
+
+  })
+  const botonResetear = document.getElementById('Resetear');
+  botonResetear.addEventListener('click', () => {
+    alert("WEOOOOOOOOOON RESETIASTE TODOOOOOOOOOOOOOOOOOOOOOOOOOOOO >:C")
+    location.reload();
+  })
+ let modoGatoActivo = false;
+  const botonGato = document.getElementById('modoGato');
+
+  botonGato.addEventListener('click', () => {
+    modoGatoActivo = !modoGatoActivo;
+
+    if (modoGatoActivo) {
+      // Crear 15 gatos flotando
+      for (let i = 0; i < 15; i++) {
+        const gato = document.createElement('div');
+        gato.innerHTML = '🐈';
+        gato.style.position = 'fixed';
+        gato.style.fontSize = (30 + Math.random() * 40) + 'px';
+        gato.style.left = Math.random() * 100 + 'vw';
+        gato.style.top = Math.random() * 100 + 'vh';
+        gato.style.zIndex = '9999';
+        gato.style.pointerEvents = 'none';
+        gato.style.transition = 'transform 0.1s linear';
+        gato.dataset.velocidad = (Math.random() * 2 + 1) + '';
+        gato.dataset.direccion = Math.random() > 0.5 ? '1' : '-1';
+        gato.id = 'gato' + i;
+        document.body.appendChild(gato);
+      }
+
+      // Animación de movimiento
+      function moverGatos() {
+        if (!modoGatoActivo) return;
+        for (let i = 0; i < 15; i++) {
+          const gato = document.getElementById('gato' + i);
+          if (!gato) continue;
+          const vel = parseFloat(gato.dataset.velocidad);
+          const dir = parseInt(gato.dataset.direccion);
+          const x = (parseFloat(gato.style.left) + vel * dir) % 100;
+          gato.style.left = (x < 0 ? 100 + x : x) + 'vw';
+        }
+        requestAnimationFrame(moverGatos);
+      }
+      moverGatos();
+      alert("🐱 MODO GATO ACTIVADO. Los gatos tomaron el control.");
+    } else {
+      // Quitar todos los gatos
+      for (let i = 0; i < 15; i++) {
+        const gato = document.getElementById('gato' + i);
+        if (gato) gato.remove();
+      }
+      alert("🐱 Modo gato desactivado. Los gatos se fueron a dormir (como Garfield).");
+    }
+  });
+  
 </script>
 
 
