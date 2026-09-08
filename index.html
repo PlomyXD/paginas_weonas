@@ -9,6 +9,36 @@
         <h3>Bienvenido a páginas weonas, estamos HAMBRIENTOS de plata y necesitamos que nos compres una página web o si no te insistiremos y wearemos hasta el final de los tiempos</h3>
         <h6>Hacemos páginas web de dudosa calidad, no necesariamente buenas</h6>
         <link rel="stylesheet" type="text/css" href="styles.css">
+        <button id="modoOscuro">🌙 Modo Oscuro</button>
+
+<script>
+  let clics = 0;
+  const boton = document.getElementById('modoOscuro');
+  
+  boton.addEventListener('click', () => {
+    clics++;
+    
+    if (clics === 1) {
+      alert("Activando modo oscuro...");
+    } else if (clics === 2) {
+      alert("Modo oscuro activado... no, espera, un momento...");
+    } else if (clics === 3) {
+      document.body.style.backgroundColor = "#111";
+      document.body.style.color = "#fff";
+      alert("¡Ahí está! Modo oscuro activado. 😎");
+    } else if (clics === 4) {
+      document.body.style.backgroundColor = "#fff";
+      document.body.style.color = "#000";
+      alert("Jaja, te lo quité. 😈");
+    } else {
+      clics = 0;
+      document.body.style.backgroundColor = "#ff00ff";
+      document.body.style.color = "#00ff00";
+      alert("MODO RANDOM ACTIVADO, NO SABEMOS QUÉ HICIMOS");
+    }
+  });
+</script>
+
 
     </head>
     <body>
