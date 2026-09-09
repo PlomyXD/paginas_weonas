@@ -13,6 +13,7 @@
         <button id="modoClaro">☀️ Modo Claro</button>
         <button id="Resetear">🔄 Resetear</button>
         <button id="modoGato">🐱 Modo Gato</button>
+        <button id="modoWeon">💀 Modo Weon</button>
 
 <script>
   let clics = 0;
@@ -124,7 +125,54 @@
       alert("🐱 Modo gato desactivado. Los gatos se fueron a dormir (como Garfield).");
     }
   });
-  
+  let modoWeonActivo = false; 
+  const botonWeon = document.getElementById('modoWeon');
+
+  botonWeon.addEventListener('click', () => {
+    modoWeonActivo = !modoWeonActivo; 
+    if (modoWeonActivo) {
+        for (let i = 0; i < 20; i++) {
+            const weon = document.createElement('div');
+            weon.innerHTML = '💀';
+            weon.innerHTML = '🤬'; 
+            weon.style.position = 'fixed';
+            weon.style.fontSize = (20 + Math.random() * 30) + 'px';
+            weon.style.left = Math.random() * 100 + 'vw';
+            weon.style.top = Math.random() * 100 + 'vh';
+            weon.style.zIndex = '9999';
+            weon.style.pointerEvents = 'none';
+            weon.style.transition = 'transform 0.1s linear';
+            weon.dataset.velocidad = (Math.random() * 2 + 1) + '';
+            weon.dataset.direccion = Math.random() > 0.5 ? '1' : '-1';
+            weon.id = 'weon' + i;
+            document.body.appendChild(weon);
+        }
+        function moverWeones() {
+            if (!modoWeonActivo) return;
+            for (let i = 0; i < 20; i++) {
+                const weon = document.getElementById('weon' + i);
+                if (!weon) continue;
+                const vel = parseFloat(weon.dataset.velocidad);
+                const dir = parseInt(weon.dataset.direccion);
+                const x = (parseFloat(weon.style.left) + vel * dir) % 100;
+                weon.style.left = (x < 0 ? 100 + x : x) + 'vw';
+            }
+            requestAnimationFrame(moverWeones);
+        }
+        moverWeones(); 
+        alert("💀🤬 MODO WEON ACTIVADO POR LA MISMA MIERDAAAAAA")
+    } else {
+        for (let i = 0; i < 20; i++) {
+            const weon = document.getElementById('weon' + i);
+            if (weon) weon.remove();
+        }
+        alert("💀 Modo weon desactivado. Los weones se fueron a la mierda.");
+    }
+
+  })
+    
+
+
 </script>
 
 
